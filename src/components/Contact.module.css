@@ -1,0 +1,526 @@
+.contact {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.contact:focus {
+  outline: none;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  min-height: 34rem;
+  padding: clamp(2rem, 5.5vw, 5rem);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: clamp(1.75rem, 3.5vw, 3rem);
+  background:
+    radial-gradient(80% 90% at 92% 10%, rgba(146, 178, 211, 0.55) 0%, rgba(173, 199, 224, 0.24) 38%, transparent 68%),
+    linear-gradient(135deg, #fbfaf7 0%, #edf2f7 55%, #dde8f2 100%);
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(37, 60, 85, 0.16) 0.65px, transparent 0.65px);
+  background-size: 1.1rem 1.1rem;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(120deg, transparent 35%, #000 100%);
+  mask-image: linear-gradient(120deg, transparent 35%, #000 100%);
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.title {
+  margin-top: clamp(1.1rem, 2vw, 1.5rem);
+  font-size: clamp(2.6rem, 5.6vw, 5.1rem);
+  font-weight: 680;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+
+.title > span {
+  display: block;
+}
+
+.titleAccent {
+  color: var(--blue-700);
+}
+
+.body {
+  max-width: 31rem;
+  margin-top: clamp(1.2rem, 2vw, 1.6rem);
+  color: var(--ink-soft);
+  font-size: clamp(0.98rem, 1.1vw, 1.05rem);
+  line-height: 1.9;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  margin-top: clamp(1.8rem, 3.2vw, 2.6rem);
+}
+
+.emailBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 100%;
+  min-height: 4.4rem;
+  padding: 0.65rem 1.35rem 0.65rem 0.7rem;
+  border-radius: 1.45rem;
+  background: var(--ink);
+  color: var(--bg-elevated);
+  box-shadow: 0 18px 36px -18px rgba(17, 21, 27, 0.6);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-soft);
+}
+
+.emailIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  color: var(--blue-200);
+}
+
+.emailText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  min-width: 0;
+  text-align: left;
+}
+
+.emailLabel {
+  color: rgba(251, 250, 247, 0.74);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+.emailAddress {
+  color: var(--bg-elevated);
+  font-size: clamp(0.94rem, 1.15vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  overflow-wrap: anywhere;
+}
+
+.emailBtn > svg {
+  flex: none;
+  margin-left: 0.15rem;
+  color: var(--blue-300);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.emailBtn:hover {
+  background: #1b2b3d;
+  box-shadow: 0 24px 40px -18px rgba(17, 21, 27, 0.62);
+  transform: translateY(-2px);
+}
+
+.emailBtn:hover > svg {
+  transform: translate(3px, -3px);
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 3rem;
+  padding: 0 1.2rem;
+  border: 1px solid rgba(37, 60, 85, 0.2);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.56);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft),
+    color var(--dur-base) var(--ease-soft);
+}
+
+.copyBtn:hover {
+  border-color: rgba(37, 60, 85, 0.34);
+  background: var(--bg-elevated);
+  transform: translateY(-2px);
+}
+
+.copyBtnDone,
+.copyBtnDone:hover {
+  border-color: rgba(61, 100, 136, 0.45);
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--blue-900);
+}
+
+.status {
+  min-height: 1.45rem;
+  margin-top: 0.72rem;
+  color: var(--blue-800);
+  font-size: 0.78rem;
+  font-weight: 550;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+.statusError {
+  color: #8a3a2c;
+}
+
+.githubLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-top: 0.15rem;
+  color: var(--blue-900);
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color var(--dur-fast) var(--ease-soft);
+}
+
+.githubText {
+  text-decoration: underline;
+  text-decoration-color: rgba(37, 60, 85, 0.3);
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-soft);
+}
+
+.githubLink svg:last-of-type {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.githubLink:hover {
+  color: var(--ink);
+}
+
+.githubLink:hover .githubText {
+  text-decoration-color: currentColor;
+}
+
+.githubLink:hover svg:last-of-type {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Decorative silver-blue orb ---------- */
+
+.art {
+  position: relative;
+  z-index: 0;
+  min-height: 24rem;
+}
+
+.rings {
+  position: absolute;
+  top: 50%;
+  right: -6.5rem;
+  width: 27rem;
+  max-width: none;
+  aspect-ratio: 1;
+  border: 1px solid rgba(37, 60, 85, 0.14);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  animation: rings-spin 90s linear infinite;
+}
+
+.rings::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed rgba(37, 60, 85, 0.13);
+  border-radius: 50%;
+}
+
+.rings::after {
+  content: "";
+  position: absolute;
+  inset: 26%;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 50%;
+}
+
+.ringDotA {
+  position: absolute;
+  top: 8%;
+  left: 23%;
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: var(--blue-600);
+  box-shadow: 0 0 0 0.35rem rgba(86, 125, 159, 0.14);
+}
+
+.ringDotB {
+  position: absolute;
+  right: 13%;
+  bottom: 22%;
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+  background: var(--blue-800);
+  opacity: 0.65;
+}
+
+.orbGlow {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(125, 157, 192, 0.5) 0%,
+    rgba(160, 186, 212, 0.2) 45%,
+    transparent 70%
+  );
+  filter: blur(18px);
+  transform: translateY(-50%);
+}
+
+.orb {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  width: clamp(12rem, 16vw, 15rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 31% 24%,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.55) 9%,
+      rgba(255, 255, 255, 0) 24%
+    ),
+    radial-gradient(
+      ellipse at 70% 78%,
+      rgba(132, 177, 222, 0.62) 0%,
+      rgba(109, 150, 194, 0.3) 26%,
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 36% 30%,
+      #f8fbff 0%,
+      #dbe7f3 17%,
+      #b3c8de 36%,
+      #86a4c4 55%,
+      #5e7ea1 73%,
+      #36516e 90%,
+      #263b53 100%
+    );
+  box-shadow:
+    inset -1.25rem -1.5rem 2.4rem rgba(16, 34, 54, 0.45),
+    inset 0.8rem 0.95rem 1.8rem rgba(255, 255, 255, 0.42),
+    0 2.4rem 3.2rem -1.4rem rgba(26, 48, 72, 0.5),
+    0 0 0 0.7rem rgba(255, 255, 255, 0.18),
+    0 0 0 calc(0.7rem + 1px) rgba(37, 60, 85, 0.08);
+  transform: translateY(-50%);
+  animation: orb-float 9s ease-in-out infinite alternate;
+}
+
+.orbShine {
+  position: absolute;
+  top: 13%;
+  left: 19%;
+  width: 36%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.35) 38%,
+    transparent 72%
+  );
+  filter: blur(2px);
+  mix-blend-mode: screen;
+  transform: rotate(-28deg);
+}
+
+.orbHorizon {
+  position: absolute;
+  right: -15%;
+  bottom: 2%;
+  left: -15%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(154, 199, 240, 0.62) 0%,
+    rgba(120, 163, 209, 0.2) 42%,
+    transparent 72%
+  );
+  filter: blur(10px);
+}
+
+.plus {
+  position: absolute;
+  color: var(--blue-700);
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 300;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.plusA {
+  top: 6%;
+  right: 9%;
+}
+
+.plusB {
+  bottom: 14%;
+  left: 8%;
+}
+
+.artCaption {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 0.8rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+@keyframes rings-spin {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+@keyframes orb-float {
+  from {
+    translate: 0 5px;
+  }
+  to {
+    translate: 0 -9px;
+  }
+}
+
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    min-height: 0;
+  }
+
+  .art {
+    min-height: 18rem;
+  }
+
+  .rings {
+    top: 50%;
+    right: 50%;
+    width: 21rem;
+    transform: translate(50%, -50%);
+    animation: none;
+  }
+
+  .orbGlow {
+    top: 50%;
+    right: 50%;
+    width: 14rem;
+    height: 14rem;
+    transform: translate(50%, -50%);
+  }
+
+  .orb {
+    top: 50%;
+    right: 50%;
+    width: clamp(9.5rem, 34vw, 11.5rem);
+    transform: translate(50%, -50%);
+  }
+
+  .plusA {
+    top: 4%;
+    right: 14%;
+  }
+
+  .plusB {
+    bottom: 12%;
+    left: 14%;
+  }
+
+  .artCaption {
+    right: 50%;
+    bottom: 0;
+    transform: translateX(50%);
+  }
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 1.75rem 1.35rem 1.5rem;
+    border-radius: 1.75rem;
+  }
+
+  .title {
+    font-size: clamp(2.35rem, 11.5vw, 3.2rem);
+  }
+
+  .actions {
+    width: 100%;
+    gap: 0.65rem;
+  }
+
+  .emailBtn {
+    width: 100%;
+  }
+
+  .art {
+    min-height: 16rem;
+  }
+
+  .rings {
+    width: 18rem;
+  }
+
+  .orbGlow {
+    width: 12rem;
+    height: 12rem;
+  }
+
+  .orb {
+    width: 9rem;
+  }
+}

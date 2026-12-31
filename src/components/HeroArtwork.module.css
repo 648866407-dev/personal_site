@@ -1,0 +1,382 @@
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 10 / 11;
+  isolation: isolate;
+}
+
+.aura {
+  position: absolute;
+  top: 2%;
+  left: 0;
+  z-index: 0;
+  width: 98%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 52% 46%,
+    rgba(125, 157, 192, 0.48) 0%,
+    rgba(155, 181, 208, 0.22) 40%,
+    rgba(155, 181, 208, 0) 68%
+  );
+  filter: blur(22px);
+}
+
+/* ---------- Orbit ---------- */
+
+.orbit {
+  position: absolute;
+  top: 3%;
+  left: 4%;
+  z-index: 1;
+  width: 95%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(37, 60, 85, 0.13);
+  border-radius: 50%;
+  animation: spin 90s linear infinite;
+}
+
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: 7.5%;
+  border: 1px dashed rgba(37, 60, 85, 0.11);
+  border-radius: 50%;
+}
+
+.orbitDot {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--blue-600);
+  box-shadow:
+    0 0 0 0.32rem rgba(115, 150, 184, 0.16),
+    0 0 1.2rem rgba(86, 125, 159, 0.4);
+}
+
+.orbitDotSmall {
+  position: absolute;
+  bottom: 21%;
+  left: 6%;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--blue-700);
+  opacity: 0.7;
+}
+
+/* ---------- Brushed metal dial ---------- */
+
+.disc {
+  position: absolute;
+  top: 9.5%;
+  left: 12.5%;
+  z-index: 2;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: drop-shadow(0 2.2rem 2rem rgba(28, 49, 72, 0.16));
+  animation: disc-float 10s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 205deg,
+    #5e7fa2 0deg,
+    #dbe6f1 40deg,
+    #fbfcfd 68deg,
+    #94afcb 108deg,
+    #526f8f 152deg,
+    #c5d5e5 194deg,
+    #f4f7fa 224deg,
+    #7d9dbf 266deg,
+    #455f7c 308deg,
+    #b7cadd 340deg,
+    #5e7fa2 360deg
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - clamp(1.1rem, 5.6vw, 1.85rem)),
+    #000 calc(100% - clamp(1.07rem, 5.5vw, 1.8rem))
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - clamp(1.1rem, 5.6vw, 1.85rem)),
+    #000 calc(100% - clamp(1.07rem, 5.5vw, 1.8rem))
+  );
+  animation: spin 36s linear infinite;
+}
+
+.ringHairline {
+  position: absolute;
+  inset: 10.2%;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(37, 60, 85, 0.06);
+}
+
+.sphere {
+  position: absolute;
+  inset: 14%;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 31% 24%,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.55) 9%,
+      rgba(255, 255, 255, 0) 24%
+    ),
+    radial-gradient(
+      ellipse at 70% 78%,
+      rgba(132, 177, 222, 0.62) 0%,
+      rgba(109, 150, 194, 0.3) 26%,
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 36% 30%,
+      #f8fbff 0%,
+      #dbe7f3 17%,
+      #b3c8de 36%,
+      #86a4c4 55%,
+      #5e7ea1 73%,
+      #36516e 90%,
+      #263b53 100%
+    );
+  box-shadow:
+    inset -1.25rem -1.5rem 2.4rem rgba(16, 34, 54, 0.45),
+    inset 0.8rem 0.95rem 1.8rem rgba(255, 255, 255, 0.42),
+    0 2.6rem 3.4rem -1.4rem rgba(26, 48, 72, 0.52);
+  transition: scale 0.9s var(--ease-out);
+}
+
+.stage:hover .sphere {
+  scale: 1.018;
+}
+
+.specular {
+  position: absolute;
+  top: 12%;
+  left: 19%;
+  width: 36%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.35) 38%,
+    transparent 72%
+  );
+  filter: blur(2px);
+  mix-blend-mode: screen;
+  transform: rotate(-28deg);
+}
+
+.horizon {
+  position: absolute;
+  right: -15%;
+  bottom: 2%;
+  left: -15%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(154, 199, 240, 0.62) 0%,
+    rgba(120, 163, 209, 0.2) 42%,
+    transparent 72%
+  );
+  filter: blur(10px);
+}
+
+/* ---------- Floating glass card ---------- */
+
+.glass {
+  position: absolute;
+  bottom: 5.5%;
+  left: 0;
+  z-index: 3;
+  width: 65%;
+  padding: 1.05rem 1.2rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 1.45rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(252, 250, 247, 0.58) 55%,
+    rgba(238, 244, 250, 0.46) 100%
+  );
+  box-shadow:
+    0 1.5rem 3rem -1.4rem rgba(25, 46, 70, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+  rotate: -5deg;
+  animation: glass-float 7.5s ease-in-out infinite alternate;
+  transition: rotate 0.65s var(--ease-out);
+}
+
+.stage:hover .glass {
+  rotate: -2.4deg;
+}
+
+.glassTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.glassWord {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.9vw, 2.05rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.glassTag {
+  padding: 0.28rem 0.52rem;
+  border: 1px solid rgba(37, 60, 85, 0.15);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.52);
+  color: var(--blue-900);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+
+.glassRule {
+  height: 1px;
+  margin: 0.82rem 0 0.68rem;
+  background: linear-gradient(
+    90deg,
+    rgba(37, 60, 85, 0.24),
+    rgba(37, 60, 85, 0.04)
+  );
+}
+
+.glassMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.glassDots {
+  display: inline-flex;
+  gap: 0.26rem;
+}
+
+.glassDots span {
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: var(--blue-600);
+}
+
+.glassDots span:nth-child(2) {
+  opacity: 0.55;
+}
+
+.glassDots span:nth-child(3) {
+  opacity: 0.28;
+}
+
+.glassNote {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+}
+
+/* ---------- Small accents ---------- */
+
+.plus {
+  position: absolute;
+  z-index: 4;
+  color: var(--blue-700);
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 300;
+  line-height: 1;
+  opacity: 0.65;
+}
+
+.plusA {
+  top: 7%;
+  left: 2%;
+}
+
+.plusB {
+  right: 3%;
+  bottom: 19%;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes disc-float {
+  from {
+    translate: 0 6px;
+  }
+  to {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes glass-float {
+  from {
+    translate: 0 5px;
+  }
+  to {
+    translate: 0 -8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .glass {
+    width: 67%;
+    padding: 0.9rem 1rem 0.82rem;
+    border-radius: 1.25rem;
+  }
+
+  .glassWord {
+    font-size: 1.7rem;
+  }
+
+  .glassMeta {
+    gap: 0.45rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.05em;
+  }
+
+  .glassNote {
+    font-size: 0.52rem;
+    letter-spacing: 0.11em;
+  }
+}

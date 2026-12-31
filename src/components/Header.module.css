@@ -1,0 +1,302 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: var(--header-height);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-soft);
+}
+
+.scrolled,
+.menuOpen {
+  border-bottom-color: var(--line);
+  background: rgba(245, 242, 236, 0.82);
+  box-shadow: 0 14px 34px -28px rgba(17, 21, 27, 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+
+.menuOpen {
+  background: rgba(245, 242, 236, 0.95);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+}
+
+/* ---------- Brand ---------- */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding-right: 0.5rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+}
+
+.brandMark {
+  position: relative;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.95), transparent 42%),
+    conic-gradient(from 210deg, #8ba8c6, #e9f0f7, #6f90b2, #d5e1ee, #8ba8c6);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 4px 10px -4px rgba(30, 56, 84, 0.45);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.brandMark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0.44rem;
+  height: 0.44rem;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px rgba(245, 242, 236, 0.85);
+}
+
+.brand:hover .brandMark {
+  transform: rotate(35deg) scale(1.04);
+}
+
+.brandName {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Desktop navigation ---------- */
+
+.desktopNav {
+  display: block;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 550;
+  line-height: 1;
+  transition:
+    color var(--dur-fast) var(--ease-soft),
+    background-color var(--dur-fast) var(--ease-soft);
+}
+
+.link:hover {
+  background: rgba(17, 21, 27, 0.05);
+  color: var(--ink);
+}
+
+.linkActive {
+  background: rgba(115, 150, 184, 0.17);
+  color: var(--ink);
+}
+
+.linkActive:hover {
+  background: rgba(115, 150, 184, 0.22);
+}
+
+.divider {
+  width: 1px;
+  height: 1.1rem;
+  margin-inline: 0.65rem;
+  background: var(--line-strong);
+}
+
+.github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 2.75rem;
+  padding: 0 0.95rem 0 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft),
+    color var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.github svg:last-of-type {
+  color: var(--blue-700);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.github:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg-elevated);
+  transform: translateY(-1px);
+}
+
+.github:hover svg:last-of-type {
+  color: var(--blue-300);
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Mobile menu ---------- */
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ink);
+  transition:
+    background-color var(--dur-fast) var(--ease-soft),
+    border-color var(--dur-fast) var(--ease-soft);
+}
+
+.menuButton:hover {
+  border-color: var(--blue-400);
+  background: var(--bg-elevated);
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  max-height: calc(100svh - var(--header-height));
+  padding: 0.35rem var(--gutter) 1.15rem;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #f8f5f0 0%, #f3f0ea 100%);
+  box-shadow: 0 32px 50px -28px rgba(22, 40, 60, 0.42);
+  animation: panel-in 0.34s var(--ease-out) both;
+  transform-origin: top center;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobileList {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileList > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.35rem;
+  padding: 0.45rem 0.2rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mobileLink > svg {
+  flex: none;
+  color: var(--faint);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    color var(--dur-fast) var(--ease-soft);
+}
+
+.mobileLink:hover > svg,
+.mobileLink:focus-visible > svg {
+  color: var(--blue-700);
+  transform: translateX(3px);
+}
+
+.mobileLinkActive {
+  color: var(--blue-800);
+}
+
+.mobileLinkActive > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mobileLinkActive > span:first-child::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--blue-600);
+}
+
+.mobileGithub {
+  color: var(--blue-900);
+}
+
+.mobileGithubLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mobileGithub:hover > svg,
+.mobileGithub:focus-visible > svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 900px) {
+  .desktopNav {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
