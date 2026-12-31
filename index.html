@@ -14,6 +14,16 @@
     <script>
       // Enables scroll-reveal styles only when JavaScript is available.
       document.documentElement.classList.add('js');
+      // Replay the opening on every refresh: stop the browser from restoring
+      // the previous scroll position, and park any deep-link hash on the root
+      // so the intro can resume it once the animation has finished.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash) {
+          document.documentElement.dataset.introHash = location.hash;
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      }
     </script>
   </head>
   <body>

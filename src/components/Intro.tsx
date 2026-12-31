@@ -42,10 +42,8 @@ const BEADS: Bead[] = [
 
 function shouldPlay(): boolean {
   if (typeof window === 'undefined') return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  const { hash } = window.location;
-  if (hash && hash !== '#top') return false;
-  return window.scrollY <= 4;
+  // Every refresh replays the opening from the top; reduced-motion still skips it.
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 /**
@@ -92,6 +90,9 @@ export function Intro() {
     if (!willPlay.current) return;
     const root = document.documentElement;
     root.classList.add(LOCK_CLASS);
+    // The browser may have tried to restore the previous scroll position
+    // before React ran; always start the opening from the top.
+    window.scrollTo(0, 0);
 
     const stage = stageRef.current;
     const target = document.querySelector<HTMLElement>('[data-hero-art]');
@@ -114,10 +115,28 @@ export function Intro() {
     if (!willPlay.current) return;
 
     const root = document.documentElement;
+    // Keep the browser from restoring the old scroll position mid-animation.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     let timers: number[] = [];
 
     const at = (ms: number, run: () => void) => {
       timers.push(window.setTimeout(run, ms));
+    };
+
+    /**
+     * Hand scroll restoration back to the browser. If the page was opened
+     * with a hash (e.g. refreshing while on #work), the hash was parked by
+     * the inline script in index.html while the intro played; resume it now.
+     */
+    const settle = () => {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+      const hash = root.dataset.introHash;
+      if (!hash) return;
+      delete root.dataset.introHash;
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!target) return;
+      history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hash}`);
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
     };
 
     const dock = () => {
@@ -144,6 +163,7 @@ export function Intro() {
       root.classList.remove(LOCK_CLASS);
       skipExit.current = true;
       setPhase('exit');
+      settle();
       at(FAST_EXIT_MS, () => setPhase('gone'));
     };
 
@@ -157,6 +177,7 @@ export function Intro() {
     at(END_AT, () => {
       root.classList.remove(REVEAL_CLASS);
       setPhase('gone');
+      settle();
     });
 
     const skipEvents: Array<keyof WindowEventMap> = [
@@ -172,6 +193,7 @@ export function Intro() {
       timers.forEach((id) => window.clearTimeout(id));
       skipEvents.forEach((name) => window.removeEventListener(name, skip));
       root.classList.remove(LOCK_CLASS, REVEAL_CLASS);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
     };
   }, []);
 
