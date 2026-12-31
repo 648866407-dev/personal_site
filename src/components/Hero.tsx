@@ -4,6 +4,23 @@ import { HeroArtwork } from './HeroArtwork';
 import { ArrowDownIcon, ArrowUpRightIcon, GithubIcon } from './Icons';
 import styles from './Hero.module.css';
 
+/** Wraps every occurrence of the site name in the intro in a script highlight. */
+function highlightName(text: string, name: string) {
+  const parts = text.split(name);
+  if (parts.length === 1) return text;
+
+  return parts.flatMap((part, index) =>
+    index === 0
+      ? [part]
+      : [
+          <span key={`name-${index}`} className={styles.name}>
+            {name}
+          </span>,
+          part,
+        ],
+  );
+}
+
 export function Hero() {
   const { hero } = site;
 
@@ -17,16 +34,26 @@ export function Hero() {
           </p>
 
           <h1 id="hero-title" className={styles.title} data-reveal style={revealDelay(100)}>
-            <span className={styles.titleLine}>{hero.title.lead}</span>
-            <span className={styles.titleLine}>
-              <span className={styles.accent}>{hero.title.accent}</span>
-              {hero.title.tail}
-            </span>
+            {hero.title.lines.map((line, lineIndex) => (
+              <span key={lineIndex} className={styles.titleLine}>
+                {line.map((segment) =>
+                  segment.accent ? (
+                    <span key={segment.text} className={styles.accent}>
+                      {segment.text}
+                    </span>
+                  ) : (
+                    segment.text
+                  ),
+                )}
+              </span>
+            ))}
           </h1>
 
-          <p className={styles.description} data-reveal style={revealDelay(190)}>
-            {hero.description}
-          </p>
+          <div className={styles.description} data-reveal style={revealDelay(190)}>
+            {hero.description.map((paragraph) => (
+              <p key={paragraph}>{highlightName(paragraph, site.name)}</p>
+            ))}
+          </div>
 
           <div className={styles.actions} data-reveal style={revealDelay(270)}>
             <a href="#work" className={`${styles.btn} ${styles.primary}`}>
@@ -63,8 +90,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className={styles.artColumn} data-reveal style={revealDelay(220)}>
-          <div className={styles.artFrame}>
+        <div className={styles.artColumn} data-reveal data-hero-art-col style={revealDelay(40)}>
+          <div className={styles.artFrame} data-hero-art>
             <HeroArtwork />
           </div>
         </div>

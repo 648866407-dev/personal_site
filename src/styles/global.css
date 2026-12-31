@@ -215,6 +215,36 @@ html.js [data-reveal].is-visible {
   will-change: auto;
 }
 
+/* ---------- Opening intro lock ---------- */
+
+html.intro-lock #top [data-reveal] {
+  opacity: 0 !important;
+  transform: translate3d(0, 1.5rem, 0) !important;
+  pointer-events: none;
+}
+
+html.intro-lock [data-intro-hide] {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* While the intro overlay dissolves, the real artwork comes in quickly and
+   without its rise offset so it sits exactly under the docked clone. */
+html.js.intro-reveal #top [data-hero-art-col][data-reveal] {
+  transform: none !important;
+  transition-duration: 0.3s, 0s;
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.intro-lock #top [data-reveal],
+  html.intro-lock [data-intro-hide] {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto;
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

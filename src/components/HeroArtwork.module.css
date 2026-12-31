@@ -358,6 +358,111 @@
   }
 }
 
+/* ---------- Intro variant (used only by the opening overlay) ---------- */
+
+.intro .aura {
+  opacity: 0;
+  transform: scale(0.55);
+  animation: intro-aura 900ms var(--ease-out) 80ms both;
+}
+
+.intro .orbit {
+  opacity: 0;
+  animation:
+    intro-fade 720ms var(--ease-out) 320ms both,
+    spin 90s linear infinite;
+}
+
+.intro .disc {
+  opacity: 0;
+  transform: scale(0.18);
+  animation: intro-disc 760ms cubic-bezier(0.3, 1.5, 0.56, 1) 30ms both;
+}
+
+.intro .sphere {
+  transition: none;
+}
+
+.intro .glass {
+  opacity: 0;
+  animation: intro-glass 480ms var(--ease-out) 820ms both;
+}
+
+.intro .plus {
+  opacity: 0;
+  animation: intro-plus 520ms var(--ease-out) 1020ms both;
+}
+
+@keyframes intro-aura {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-disc {
+  0% {
+    opacity: 0;
+    transform: scale(0.18);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.045);
+  }
+  76% {
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-glass {
+  from {
+    opacity: 0;
+    transform: translate3d(-14%, 22%, 0) rotate(-9deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-plus {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0.65;
+    transform: none;
+  }
+}
+
+/* While the overlay is on top (and during the short hand-off) the real
+   artwork holds still, so the docked clone lines up with it exactly. The
+   clone itself carries `.intro` and keeps its own entrance animations. */
+:global(html.intro-lock) .stage:not(.intro) .disc,
+:global(html.intro-lock) .stage:not(.intro) .glass,
+:global(html.intro-reveal) .stage:not(.intro) .disc,
+:global(html.intro-reveal) .stage:not(.intro) .glass {
+  animation: none;
+}
+
 @media (max-width: 640px) {
   .glass {
     width: 67%;

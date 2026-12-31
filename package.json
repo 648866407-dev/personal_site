@@ -2,7 +2,7 @@
   "name": "jayzone",
   "private": true,
   "version": "0.1.0",
-  "description": "jayzone — a calm, light personal open-source portfolio.",
+  "description": "JayZ-Bee — a calm, light personal open-source portfolio.",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -5,6 +5,7 @@
   height: var(--header-height);
   border-bottom: 1px solid transparent;
   transition:
+    opacity 0.7s var(--ease-out),
     background-color var(--dur-base) var(--ease-soft),
     border-color var(--dur-base) var(--ease-soft),
     box-shadow var(--dur-base) var(--ease-soft);

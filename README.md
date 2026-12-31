@@ -1,11 +1,11 @@
-# jayzone
+# JayZ-Bee
 
 一个克制、轻盈的个人开源作品集单页。暖白底色、深墨文字、银蓝色点缀，配合充足留白与细分隔线。
 
 - **技术栈**：React 19 + Vite 8 + TypeScript 7
 - **样式**：原生 CSS Modules + 全局设计变量（`src/styles/tokens.css`），没有 Tailwind 或 UI 组件库
 - **范围**：单页、无路由、无后端、无数据库；运行时没有外部字体或图片请求
-- **字体**：Manrope、Instrument Serif（本地打包，SIL OFL 1.1，许可证见 `public/licenses/`）
+- **字体**：Manrope、Instrument Serif、Caveat（本地打包，SIL OFL 1.1，许可证见 `public/licenses/`）
 
 ## 启动
 
@@ -49,8 +49,9 @@ npm run preview
 │  │  ├─ ProjectLinks.tsx     仅渲染有真实 href 的项目链接
 │  │  ├─ About.tsx            关于我
 │  │  ├─ Contact.tsx          邮箱按钮（mailto）与复制邮箱
-│  │  ├─ Footer.tsx           页脚与 jayzone 字标
-│  │  └─ Icons.tsx            内联 SVG 图标
+│  │  ├─ Footer.tsx           页脚与 JayZ-Bee 字标
+│  │  ├─ Icons.tsx            内联 SVG 图标
+│  │  └─ Intro.tsx            开场动画叠层（落位、跳过与兜底逻辑）
 │  ├─ data/
 │  │  ├─ site.ts              ★ 个人信息与全站文案
 │  │  └─ projects.ts          ★ 项目数据
@@ -74,18 +75,18 @@ npm run preview
 
 | 字段 | 当前占位 | 说明 |
 | --- | --- | --- |
-| `name` | `YOUR NAME` | 导航、页脚、版权处显示的名字 |
+| `name` | `JayZ-Bee` | 导航、页脚、版权处显示的名字 |
 | `email` | `you@example.com` | `mailto:` 链接与复制邮箱都读取它 |
-| `github` | `https://github.com/YOUR_GITHUB_USERNAME` | 替换为真实 GitHub 主页地址 |
+| `github` | `https://github.com/648866407-dev` | GitHub 主页地址 |
 | `role` | `独立开发者 · 开源创作者` | 首屏顶部的小标签 |
-| `hero.description` | 含 `YOUR NAME`、`[你的方向]` | 首屏自我介绍 |
-| `hero.title` | 固定文案 | 可按需修改三段的断行与强调词 |
-| `hero.art.*` | `jayzone`、`VOL. 01` 等 | 主视觉装饰卡上的文字（仅视觉，对读屏隐藏） |
+| `hero.description` | 3 段自我介绍 | 首屏介绍，数组里每一项渲染为一段 |
+| `hero.title` | 三行标语 | `lines` 里每一项是一行，一行可拆成多段；`accent: true` 的段用银蓝色 |
+| `hero.art.*` | `JayZ-Bee`、`VOL. 01` 等 | 主视觉装饰卡上的文字（仅视觉，对读屏隐藏） |
 | `about.body` | `关于介绍待填写…` | 关于我正文 |
 | `about.facts` | `所在城市待填写` 等 | 左侧信息栏，可增删条目 |
 | `about.focusAreas` | 4 条通用方向 | 关注方向，可按实际方向改写 |
 | `contact.*`、`footer.*` | 通用文案 | 联系区与页脚文案 |
-| `footer.wordmark` | `jayzone` | 页脚超大字标，可换成你的名字或品牌名 |
+| `footer.wordmark` | `JayZ-Bee` | 页脚超大字标，可换成你的名字或品牌名 |
 
 另外，`index.html` 中的 `<title>`、`<meta name="description">` 建议同步改成你的真实名称与简介。
 
@@ -109,12 +110,13 @@ links: [
 ## 设计与实现要点
 
 - **色彩与圆角**：集中在 `src/styles/tokens.css`；修改 `--bg`、`--ink`、`--blue-*` 即可整体换色。
-- **排版**：大标题使用 `clamp()` 流式字号；中文使用系统字体栈，英文数字使用本地 Manrope，斜体点缀使用 Instrument Serif。
+- **排版**：大标题使用 `clamp()` 流式字号；中文使用系统字体栈，英文数字使用本地 Manrope，斜体点缀使用 Instrument Serif；`hero.description` 里每次出现的 `site.name` 会自动用手写体 Caveat + 银蓝色强调，换名字只需改 `site.name`。
 - **主视觉**：`HeroArtwork` 与 `Contact` 的银色球体、金属环、玻璃卡片全部由 CSS 渐变、遮罩与阴影完成，没有位图素材。
 - **项目预览**：`ProjectPreview` 的 4 种小界面都由 CSS 绘制并设置 `aria-hidden`，不冒充真实项目截图，也不需要图片替代文本。
 - **响应式**：主要断点约 1080px（Hero 改为上下堆叠）、980px（精选卡片堆叠）、999px / 641px（普通卡片由三列改单列横排，再改竖排）、720px / 900px（导航与页脚）。已检查 320–1920px 无横向溢出。
 - **交互**：锚点滚动带固定导航偏移；滚动时自动高亮当前区块；移动端菜单支持点击外部、`Esc` 关闭并把焦点还给按钮；点击菜单项后焦点移到目标区块。
 - **动效**：`IntersectionObserver` 实现进场显现；`prefers-reduced-motion: reduce` 下停用平滑滚动、循环动画与长过渡，内容直接可见。滚动显现的初始隐藏样式只在 `<html>` 带 `.js` 类时生效。
+- **开场动画**：`Intro.tsx` 在第一帧绘制前给 `<html>` 加 `intro-lock`，隐藏顶栏和首屏文案；叠层用纯 CSS 播放“银蓝球体弹出 → 8 个银蓝小件磁吸落位 → 金属环锁紧脉冲 → 玻璃卡片滑入 → 小件被吸回”（约 1.4s），然后把与真实主视觉等大的 `HeroArtwork intro` 平移到插画位置，同时淡出、正文沿用 `data-reveal` 的延迟错峰淡入（总计约 2.3s）。**会跳过的情形**：`prefers-reduced-motion: reduce`、URL 带锚点（如 `/#work`）、已经滚动过；播放中点击、按任意键、滚轮或滚动会立即结束。不引入任何依赖或图片。
 - **无障碍**：语义化 `header/nav/main/section/footer`、跳转到主内容的 skip link、单一 `h1` 逐级标题、可见焦点环、触控目标至少 44px、`aria-expanded` / `aria-controls` / `aria-current` / `aria-live`，图标与装饰元素对读屏隐藏。
 - **键盘**：`Tab` 可依次到达跳过链接、品牌、导航、按钮与页脚；`Esc` 关闭移动端菜单；`Enter` 触发锚点与按钮。
 - **对比度**：正文、次级文字、标签、联系区按钮与状态文字均按 WCAG AA 选取颜色；页脚超大字标与界面预览属于 `aria-hidden` 装饰。

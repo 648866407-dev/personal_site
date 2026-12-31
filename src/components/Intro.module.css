@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Opening intro · overlay + satellite beads
+   ========================================================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.overlay[data-exit] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay[data-exit="fast"] {
+  transition-duration: 180ms;
+}
+
+/* The stage shares the layout box of the real hero artwork (sized from JS via
+   --w) and only shrinks with a transform, so its type scale matches the
+   original and it can dock onto it without a visible jump. */
+.stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: var(--w, min(62vmin, 19.5rem));
+  aspect-ratio: 10 / 11;
+  transform-origin: 50% 50%;
+  transform:
+    translate3d(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px)), 0)
+    scale(var(--s, var(--s0, 1)));
+  transition: transform 640ms cubic-bezier(0.72, 0, 0.2, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 132%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(125, 157, 192, 0.42) 0%,
+    rgba(155, 181, 208, 0.18) 42%,
+    transparent 68%
+  );
+  filter: blur(18px);
+  transform: translate(-50%, -50%);
+  animation: glow-in 950ms var(--ease-out) 40ms both;
+}
+
+.pulse {
+  position: absolute;
+  top: 48.5%;
+  left: 51.5%;
+  width: 56%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(61, 100, 136, 0.34);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.86);
+  animation: pulse-out 760ms var(--ease-out) 720ms forwards;
+}
+
+/* ---------- Satellite beads ---------- */
+
+.beads {
+  position: absolute;
+  inset: 0;
+}
+
+.bead {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  aspect-ratio: 1;
+  opacity: 0;
+  transform:
+    translate(-50%, -50%)
+    rotate(var(--a))
+    translateY(calc(var(--r) * -100%))
+    scale(1);
+  animation:
+    bead-in 580ms cubic-bezier(0.22, 1.38, 0.36, 1) var(--delay) forwards,
+    bead-snap 400ms cubic-bezier(0.55, 0, 0.75, 0.35) 1180ms forwards;
+}
+
+.dot {
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #f6fafd, #a9c2da 42%, #5d80a3 100%);
+  box-shadow: 0 6px 14px -6px rgba(28, 49, 72, 0.5);
+}
+
+.dotSoft {
+  border-radius: 50%;
+  background: var(--blue-400);
+  box-shadow: 0 0 0 0.32rem rgba(115, 150, 184, 0.16);
+}
+
+.plus {
+  color: var(--blue-700);
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 2.2vmin, 1.05rem);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.chip {
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 24%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(224, 235, 246, 0.72));
+  box-shadow: 0 8px 16px -8px rgba(28, 49, 72, 0.45);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes glow-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes pulse-out {
+  0% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.86);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.72);
+  }
+}
+
+@keyframes bead-in {
+  0% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      rotate(calc(var(--a) - 70deg))
+      translateY(calc(var(--r) * -330%))
+      scale(0.25);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      rotate(var(--a))
+      translateY(calc(var(--r) * -100%))
+      scale(1);
+  }
+}
+
+@keyframes bead-snap {
+  0% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      rotate(var(--a))
+      translateY(calc(var(--r) * -100%))
+      scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      rotate(calc(var(--a) + 25deg))
+      translateY(calc(var(--r) * -8%))
+      scale(0.05);
+  }
+}
+
+@media (max-width: 640px) {
+  .plus {
+    font-size: 0.82rem;
+  }
+}

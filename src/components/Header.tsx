@@ -77,7 +77,7 @@ export function Header() {
     .join(' ');
 
   return (
-    <header ref={headerRef} className={headerClassName}>
+    <header ref={headerRef} className={headerClassName} data-intro-hide>
       <div className={`container ${styles.inner}`}>
         <a
           href="#top"

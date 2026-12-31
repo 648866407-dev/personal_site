@@ -22,7 +22,7 @@ export interface Fact {
 
 export const site = {
   /** Shown in the header, hero intro, contact panel and footer. */
-  name: 'YOUR NAME',
+  name: 'JayZ-Bee',
 
   /** Change this to your role or a short personal positioning line. */
   role: '独立开发者 · 开源创作者',
@@ -30,8 +30,8 @@ export const site = {
   /** Used for the mailto button and the copy-email action. */
   email: 'you@example.com',
 
-  /** Replace YOUR_GITHUB_USERNAME with your real GitHub handle. */
-  github: 'https://github.com/YOUR_GITHUB_USERNAME',
+  /** GitHub profile used by the header, hero, contact and footer links. */
+  github: 'https://github.com/648866407-dev',
 
   nav: [
     { label: '作品', href: '#work', sectionId: 'work' },
@@ -42,20 +42,32 @@ export const site = {
   sectionIds: ['top', 'work', 'about', 'contact'] as const,
 
   hero: {
+    /**
+     * The headline is a list of visual lines; each line is split into segments.
+     * Segments with `accent: true` are painted in silver-blue.
+     */
     title: {
-      lead: '把想法，做成',
-      accent: '值得留下',
-      tail: '的作品。',
+      lines: [
+        [{ text: '把想法化为行动，', accent: false }],
+        [
+          { text: '将行动', accent: false },
+          { text: '产出作品', accent: true },
+        ],
+        [{ text: '千锤百炼，只求完美', accent: false }],
+      ],
     },
-    /** Replace YOUR NAME and [你的方向] with your own introduction. */
-    description:
-      '你好，我是 YOUR NAME。一名关注 [你的方向] 的开发者，喜欢把复杂的问题拆成清晰、好用的产品。这里收录了我最近在做的一些作品与尝试。',
+    /** Each item renders as its own paragraph under the headline. */
+    description: [
+      '你好，我是 JayZ-Bee，一名资深开发工程师，长期关注计算机技术及其应用。我擅长 Java、Rust 等后端开发，也熟悉前端、大数据与 AI 编程。',
+      '我喜欢探索技术、拆解问题，并把想法一步步打磨成实用的产品。工作之余，我也热爱游戏。这里记录着我近期的开源作品与各种尝试。',
+      '如果你有有趣的想法，欢迎联系我——也许我们可以一起把它实现。',
+    ],
     primaryCta: '浏览作品',
     secondaryCta: 'GitHub',
     scrollHint: '向下探索',
     meta: ['OPEN SOURCE', 'DESIGN', 'ENGINEERING'],
     art: {
-      wordmark: 'jayzone',
+      wordmark: 'JayZ-Bee',
       caption: 'PORTFOLIO — VOL. 01',
       note: 'SILVER / BLUE / QUIET',
       tag: '2026',
@@ -121,10 +133,10 @@ export const site = {
   },
 
   footer: {
-    tagline: '保持好奇，认真做事。',
+    tagline: '我将不断探索，路漫漫其修远兮',
     builtWith: '用 React、Vite 与一点耐心构建',
     backToTop: '回到顶部',
-    wordmark: 'jayzone',
+    wordmark: 'JayZ-Bee',
   },
 } as const;
 

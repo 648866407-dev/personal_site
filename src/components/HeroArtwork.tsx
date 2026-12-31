@@ -1,16 +1,21 @@
 import { site } from '../data/site';
 import styles from './HeroArtwork.module.css';
 
+type HeroArtworkProps = {
+  /** Plays the short entrance choreography used by the opening overlay. */
+  intro?: boolean;
+};
+
 /**
  * Abstract, CSS-only hero sculpture: a brushed silver-blue dial, a floating
  * glass card and a barely-there orbit. Purely decorative, so it is hidden from
  * assistive technology and every motion stops under prefers-reduced-motion.
  */
-export function HeroArtwork() {
+export function HeroArtwork({ intro = false }: HeroArtworkProps) {
   const { art } = site.hero;
 
   return (
-    <div className={styles.stage} aria-hidden="true">
+    <div className={`${styles.stage} ${intro ? styles.intro : ''}`} aria-hidden="true">
       <div className={styles.aura} />
 
       <div className={styles.orbit}>

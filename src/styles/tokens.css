@@ -13,6 +13,8 @@
   --font-serif:
     "Instrument Serif", "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
     Georgia, "Songti SC", serif;
+  --font-script:
+    "Caveat", "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
   --font-mono:
     "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
     monospace;
